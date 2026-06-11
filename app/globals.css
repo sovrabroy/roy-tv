@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-brand-bg: #080808;
+  --color-brand-text: #FFFFFF;
+  --color-brand-gold: #FFB800;
+  --color-brand-gold-muted: #FFC933;
+  --color-brand-gold-dark: #FF9900;
+  --color-brand-surface: #151515;
+  --color-brand-surface-light: #1D1D1D;
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+  }
+}
+
+body {
+  @apply bg-brand-bg text-brand-text antialiased selection:bg-brand-gold/30 selection:text-brand-gold;
+}
